@@ -1,0 +1,19 @@
+﻿services:
+  floci-gcp:
+    image: floci/floci-gcp:latest
+    container_name: floci-gcp-emulator
+    restart: unless-stopped
+    ports:
+      - "${FLOCI_BIND_IP:-0.0.0.0}:${GCP_PORT:-4588}:4588"
+    volumes:
+      # O socket do Docker é necessário para que o Floci consiga instanciar containers sidecar (ex: floci-ui, Cloud Functions)
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - SERVICES=${SERVICES:-storage,pubsub,firestore,functions,bigquery,secretmanager}
+      - DEBUG=${DEBUG:-0}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:4588/_floci/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

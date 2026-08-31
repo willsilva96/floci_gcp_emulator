@@ -1,0 +1,5 @@
+﻿# Git
+.env
+
+# Docker / Logs
+*.log
