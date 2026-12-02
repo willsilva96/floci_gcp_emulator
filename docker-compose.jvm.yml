@@ -1,0 +1,8 @@
+services:
+  floci-gcp:
+    image: floci-gcp-jvm:local
+    build:
+      context: .
+      dockerfile: Dockerfile.jvm
+    healthcheck:
+      start_period: 20s

@@ -85,6 +85,13 @@ Para verificar se o container está rodando:
 docker compose ps
 ```
 
+#### ⚠️ Erro `CPU ISA level is lower than required` (Servidores/CPUs antigos ou VMs restritas)
+A imagem oficial (`floci/floci-gcp:latest`) usa um binário nativo compilado para níveis mais recentes de microarquitetura x86-64. Caso seu servidor apresente o erro `/app/application: CPU ISA level is lower than required`, utilize o modo **JVM** incluído neste repositório (`Dockerfile.jvm` + `docker-compose.jvm.yml`), que compila o projeto oficial em Java 25 e roda na JVM padrão compatível com qualquer CPU x86-64:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.jvm.yml up -d --build
+```
+
 ### 4. Acessando via Rede Local
 
 Para acessar o emulador a partir de outra máquina ou dispositivo conectado na mesma rede Wi-Fi/LAN:
